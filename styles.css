@@ -1,0 +1,146 @@
+/* Custom styles for weather backgrounds and animations */
+
+/* Default clear sky background */
+body {
+  background: linear-gradient(135deg, #74b9ff 0%, #0984e3 100%);
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* Weather-specific backgrounds */
+.weather-clear {
+  background: linear-gradient(135deg, #74b9ff 0%, #0984e3 100%);
+}
+
+.weather-clouds {
+  background: linear-gradient(135deg, #636e72 0%, #2d3436 100%);
+}
+
+.weather-rain {
+  background: linear-gradient(135deg, #2d3436 0%, #636e72 100%);
+  position: relative;
+}
+
+.weather-rain::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-image: linear-gradient(
+    transparent 0%,
+    transparent 40%,
+    rgba(255, 255, 255, 0.1) 40%,
+    rgba(255, 255, 255, 0.1) 60%,
+    transparent 60%
+  );
+  background-size: 3px 15px;
+  animation: rain 0.5s linear infinite;
+  pointer-events: none;
+}
+
+.weather-snow {
+  background: linear-gradient(135deg, #ddd6fe 0%, #8b5cf6 100%);
+}
+
+.weather-thunderstorm {
+  background: linear-gradient(135deg, #2d3436 0%, #636e72 100%);
+}
+
+.weather-mist {
+  background: linear-gradient(135deg, #b2bec3 0%, #636e72 100%);
+}
+
+/* Rain animation */
+@keyframes rain {
+  0% {
+    background-position: 0 0;
+  }
+  100% {
+    background-position: 0 15px;
+  }
+}
+
+/* Responsive design improvements */
+@media (max-width: 768px) {
+  .container {
+    padding: 1rem;
+  }
+
+  #currentWeather .grid {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+
+  #temperature {
+    font-size: 4rem;
+  }
+}
+
+@media (max-width: 480px) {
+  h1 {
+    font-size: 2.5rem;
+  }
+
+  #temperature {
+    font-size: 3rem;
+  }
+
+  .bg-white\/10 {
+    padding: 1rem;
+  }
+}
+
+/* Custom scrollbar for dropdown */
+#recentCitiesDropdown {
+  max-height: 200px;
+  overflow-y: auto;
+}
+
+#recentCitiesDropdown::-webkit-scrollbar {
+  width: 4px;
+}
+
+#recentCitiesDropdown::-webkit-scrollbar-track {
+  background: #f1f1f1;
+  border-radius: 2px;
+}
+
+#recentCitiesDropdown::-webkit-scrollbar-thumb {
+  background: #888;
+  border-radius: 2px;
+}
+
+#recentCitiesDropdown::-webkit-scrollbar-thumb:hover {
+  background: #555;
+}
+
+/* Smooth transitions */
+* {
+  transition: all 0.3s ease;
+}
+
+/* Loading animation enhancement */
+.animate-spin {
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Hover effects */
+.hover-scale:hover {
+  transform: scale(1.05);
+}
+
+/* Glass morphism effect enhancement */
+.backdrop-blur-md {
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
