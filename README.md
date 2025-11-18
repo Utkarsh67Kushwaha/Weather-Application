@@ -98,10 +98,3 @@ Feel free to fork and improve the project!
 This project is **open-source** and free to use.
 
 ---
-
-If you want, I can also:
-✅ Create badges for the README
-✅ Create a logo for your app
-✅ Generate a preview screenshot
-
-Just tell me!
